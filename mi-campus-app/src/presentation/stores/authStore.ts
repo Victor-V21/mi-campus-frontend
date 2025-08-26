@@ -51,7 +51,7 @@ function isTokenValid(token?: string): boolean {
         if (!paylod.exp) return false;
 
         const now = Math.floor(Date.now() / 1000);
-        console.log({ tokenExpirationTime: paylod.exp, currentTime: now, isValid: paylod.exp > now });
+        // console.log({ tokenExpirationTime: paylod.exp, currentTime: now, isValid: paylod.exp > now });
 
         return paylod.exp > now;
     } catch {
