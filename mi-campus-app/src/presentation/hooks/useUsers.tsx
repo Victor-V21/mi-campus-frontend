@@ -4,10 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 
 export const useUserProfile = () => {
 
-    const [email] = useState("");
-    // const [page, setPage] = useState(1);
-    // const [pageSize, setPageSize] = useState(10);
-    // const [searchTerm, setSearchTerm] = useState("");
+    const [email, setEmail] = useState("");
     
     const getUserbyEmailQuery = useQuery({
         queryKey: ["users", "byEmail", email],
@@ -16,9 +13,13 @@ export const useUserProfile = () => {
         staleTime: 1000 * 60 * 5 // 5 minutos
     });
 
-    return{
-        email,
 
+    return{
+        //Properties
+        email,
+        setEmail,
+
+        //Methods
         getUserbyEmailQuery
     }
 };
